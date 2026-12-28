@@ -35,34 +35,19 @@ A lista mostra os apps que têm ícone no celular e usam a internet. Os marcados
 
 ## Instalar
 
-Ainda não há um APK pronto. Você compila o app no computador e manda para o celular pelo cabo USB. Precisa do JDK 17 e do Android SDK (plataforma 37).
+### 1. Instale o APK
 
-### 1. Prepare o celular
+1. No celular, baixe o arquivo `.apk` da [última versão](https://github.com/obrenoalvim/offline-pick-android/releases/latest).
+2. Abra o arquivo. Na primeira vez, o Android pede para você permitir instalações pelo navegador.
+3. Aceite o aviso sobre app de fora da loja e toque em **Instalar**.
 
-1. Abra **Configurações > Sobre o telefone** e toque 7 vezes no número da versão. Em Xiaomi, Redmi e POCO, toque em **Versão do OS**.
-2. Abra as **Opções do desenvolvedor** e ligue **Depuração USB**.
-3. Em Xiaomi, Redmi e POCO, ligue também **Instalar via USB** na mesma tela.
-4. Conecte o cabo e aceite no celular o aviso "Permitir depuração USB?".
+**Já tem uma versão que você compilou?** Desinstale antes, porque o Android só atualiza um app assinado com a mesma chave. Você vai precisar refazer as suas opções.
 
-### 2. Compile e instale
-
-```bash
-git clone https://github.com/obrenoalvim/offline-pick-android
-cd offline-pick-android
-./gradlew :app:installDebug
-```
-
-O Gradle acha o SDK pela variável `ANDROID_HOME` ou por um arquivo `local.properties` com `sdk.dir=/caminho/do/sdk`.
-
-Deixe o celular desbloqueado. Os Xiaomi pedem para você confirmar a instalação e cancelam em poucos segundos. Se aparecer `INSTALL_FAILED_USER_RESTRICTED`, rode o comando de novo e aceite o aviso.
-
-### 3. Escolha os apps
+### 2. Escolha os apps
 
 1. Abra o **Offline Pick** e marque um app.
 2. Aceite o pedido de VPN. O Android pede uma vez.
 3. O título muda para **Bloqueio ligado** e o ícone de VPN aparece na barra de status.
-
-Agora pode desligar a depuração USB e a **Instalar via USB**. O app não precisa delas para rodar.
 
 ## Depois de reiniciar
 
@@ -79,6 +64,31 @@ Instalar uma versão nova do app desliga o bloqueio. Abra o app e ligue a chave 
 O Android deixa um app criar uma VPN e dizer quais apps passam por ela. O Offline Pick coloca só os marcados e nunca lê o que eles mandam, então os pacotes não chegam a lugar nenhum. Os outros apps ficam fora da VPN e usam a rede normalmente.
 
 A VPN também aponta para um endereço de DNS que não existe, o que impede os apps marcados de procurar nomes de sites. O código está em [`Bloqueio.kt`](app/src/main/java/com/offlinepick/Bloqueio.kt).
+
+## Compilar por conta própria
+
+Você precisa do JDK 17, do Android SDK (plataforma 37) e de um cabo USB.
+
+### Prepare o celular
+
+1. Abra **Configurações > Sobre o telefone** e toque 7 vezes no número da versão. Em Xiaomi, Redmi e POCO, toque em **Versão do OS**.
+2. Abra as **Opções do desenvolvedor** e ligue **Depuração USB**.
+3. Em Xiaomi, Redmi e POCO, ligue também **Instalar via USB** na mesma tela.
+4. Conecte o cabo e aceite no celular o aviso "Permitir depuração USB?".
+
+### Compile e instale
+
+```bash
+git clone https://github.com/obrenoalvim/offline-pick-android
+cd offline-pick-android
+./gradlew :app:installDebug
+```
+
+O Gradle acha o SDK pela variável `ANDROID_HOME` ou por um arquivo `local.properties` com `sdk.dir=/caminho/do/sdk`.
+
+Deixe o celular desbloqueado. Os Xiaomi pedem para você confirmar a instalação e cancelam em poucos segundos. Se aparecer `INSTALL_FAILED_USER_RESTRICTED`, rode o comando de novo e aceite o aviso.
+
+Agora pode desligar a depuração USB e a **Instalar via USB**. O app não precisa delas para rodar.
 
 ## Limites
 

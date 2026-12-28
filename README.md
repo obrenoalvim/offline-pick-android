@@ -35,34 +35,19 @@ The list shows apps that have an icon on the phone and use the internet. The mar
 
 ## Install
 
-There is no ready-made APK yet, so you build the app on a computer and send it to the phone over USB. You need JDK 17 and the Android SDK (platform 37).
+### 1. Install the APK
 
-### 1. Prepare the phone
+1. On the phone, download the `.apk` file from the [latest release](https://github.com/obrenoalvim/offline-pick-android/releases/latest).
+2. Open the file. Android asks you to allow installs from your browser the first time.
+3. Accept the warning about an app from outside the store and tap **Install**.
 
-1. Open **Settings > About phone** and tap the build number 7 times. On Xiaomi, Redmi and POCO, tap **OS version**.
-2. Open **Developer options** and turn on **USB debugging**.
-3. On Xiaomi, Redmi and POCO, also turn on **Install via USB** in the same screen.
-4. Connect the cable and accept the "Allow USB debugging?" prompt on the phone.
+**Already have a version you built yourself?** Uninstall it first, because Android only updates an app signed with the same key. You will need to set your options again.
 
-### 2. Build and install
-
-```bash
-git clone https://github.com/obrenoalvim/offline-pick-android
-cd offline-pick-android
-./gradlew :app:installDebug
-```
-
-Gradle finds the SDK through the `ANDROID_HOME` variable or a `local.properties` file with `sdk.dir=/path/to/sdk`.
-
-Keep the phone unlocked. Xiaomi phones ask you to confirm the install and cancel it after a few seconds. If you see `INSTALL_FAILED_USER_RESTRICTED`, run the command again and accept the prompt.
-
-### 3. Choose the apps
+### 2. Choose the apps
 
 1. Open **Offline Pick** and mark an app.
 2. Accept the VPN request. Android asks once.
 3. The title changes to **Bloqueio ligado** (blocking is on) and the VPN icon shows up in the status bar.
-
-You can turn USB debugging and **Install via USB** off now. The app does not need them to run.
 
 ## After a restart
 
@@ -79,6 +64,31 @@ Installing a new version of the app turns blocking off. Open it and turn the swi
 Android lets an app create a VPN and say which apps go through it. Offline Pick puts only the marked apps in and never reads what they send, so the packets go nowhere. The other apps stay out of the VPN and use the network as usual.
 
 The VPN also points to a DNS address that does not exist, which keeps the marked apps from looking up site names. The code is in [`Bloqueio.kt`](app/src/main/java/com/offlinepick/Bloqueio.kt).
+
+## Build it yourself
+
+You need JDK 17, the Android SDK (platform 37) and a USB cable.
+
+### Prepare the phone
+
+1. Open **Settings > About phone** and tap the build number 7 times. On Xiaomi, Redmi and POCO, tap **OS version**.
+2. Open **Developer options** and turn on **USB debugging**.
+3. On Xiaomi, Redmi and POCO, also turn on **Install via USB** in the same screen.
+4. Connect the cable and accept the "Allow USB debugging?" prompt on the phone.
+
+### Build and install
+
+```bash
+git clone https://github.com/obrenoalvim/offline-pick-android
+cd offline-pick-android
+./gradlew :app:installDebug
+```
+
+Gradle finds the SDK through the `ANDROID_HOME` variable or a `local.properties` file with `sdk.dir=/path/to/sdk`.
+
+Keep the phone unlocked. Xiaomi phones ask you to confirm the install and cancel it after a few seconds. If you see `INSTALL_FAILED_USER_RESTRICTED`, run the command again and accept the prompt.
+
+You can turn USB debugging and **Install via USB** off now. The app does not need them to run.
 
 ## Limits
 
