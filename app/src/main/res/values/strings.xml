@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nome">Offline Pick</string>
+    <string name="ligado">Bloqueio ligado</string>
+    <string name="desligado">Bloqueio desligado</string>
+    <string name="escolha">Marque os apps que devem ficar sem internet.</string>
+    <string name="buscar">Buscar app</string>
+    <string name="reinicio">Ligar junto com o celular</string>
+    <string name="explica_reinicio">Toque aqui, abra o Offline Pick e ligue “VPN sempre ativa”. Deixe “Bloquear conexões sem VPN” desligado.</string>
+    <string name="reinicio_pronto">O bloqueio volta sozinho quando o celular reinicia.</string>
+    <string name="trava">“Bloquear conexões sem VPN” está ligado e deixa todos os apps sem internet. Toque aqui, abra o Offline Pick e desligue essa opção.</string>
+</resources>
