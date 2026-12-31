@@ -16,6 +16,8 @@ Uma VPN local, sem servidor, sem root e sem permissão de internet.
 
 [O que faz](#o-que-faz) · [Instalar](#instalar) · [Depois de reiniciar](#depois-de-reiniciar) · [Como funciona](#como-funciona) · [Limites](#limites) · [Perguntas frequentes](#perguntas-frequentes)
 
+<img src=".github/social-preview.png" alt="offline-pick-android: You pick the apps. They go offline." width="860">
+
 </div>
 
 ---

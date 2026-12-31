@@ -16,6 +16,8 @@ A local VPN with no server, no root and no internet permission.
 
 [What it does](#what-it-does) · [Install](#install) · [After a restart](#after-a-restart) · [How it works](#how-it-works) · [Limits](#limits) · [FAQ](#faq)
 
+<img src=".github/social-preview.png" alt="offline-pick-android: You pick the apps. They go offline." width="860">
+
 </div>
 
 ---
