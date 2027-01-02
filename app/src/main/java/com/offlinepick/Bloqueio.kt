@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 
 private const val DESLIGAR = "com.offlinepick.DESLIGAR"
+private const val CONFERIR = "com.offlinepick.CONFERIR"
 
 private val Context.preferencias get() = getSharedPreferences("bloqueio", Context.MODE_PRIVATE)
 
@@ -23,7 +24,11 @@ class Bloqueio : VpnService() {
     private var tunel: ParcelFileDescriptor? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (intent?.action == DESLIGAR) desligar() else ligar()
+        when (intent?.action) {
+            DESLIGAR -> desligar()
+            CONFERIR -> if (tunel != null) lerOpcoes() else stopSelf()
+            else -> ligar()
+        }
         return if (tunel == null) START_NOT_STICKY else START_STICKY
     }
 
@@ -49,9 +54,13 @@ class Bloqueio : VpnService() {
         tunel?.close()
         tunel = novo
         ligado = true
+        lerOpcoes()
+        Log.i("OfflinePick", "ligado para ${instalados.size} apps, sempreAtiva=$sempreAtiva travada=$travada")
+    }
+
+    private fun lerOpcoes() {
         sempreAtiva = isAlwaysOn
         travada = isLockdownEnabled
-        Log.i("OfflinePick", "ligado para ${instalados.size} apps, sempreAtiva=$sempreAtiva travada=$travada")
     }
 
     private fun desligar() {
@@ -79,6 +88,10 @@ class Bloqueio : VpnService() {
 
         fun ligar(contexto: Context) {
             contexto.startService(Intent(contexto, Bloqueio::class.java))
+        }
+
+        fun conferir(contexto: Context) {
+            if (ligado) contexto.startService(Intent(contexto, Bloqueio::class.java).setAction(CONFERIR))
         }
 
         fun desligar(contexto: Context) {
