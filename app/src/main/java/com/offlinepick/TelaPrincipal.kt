@@ -84,6 +84,11 @@ class TelaPrincipal : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        Bloqueio.conferir(this)
+    }
+
     private fun ligar() {
         val pedido = VpnService.prepare(this)
         if (pedido == null) Bloqueio.ligar(this) else pedirVpn.launch(pedido)
